@@ -1,0 +1,44 @@
+---
+# tasks file for test_role
+- name: Update and upgrade dnf package
+  ansible.builtin.dnf:
+    update_cache: yes
+    state: latest
+
+- name: "Install Nginx to version"
+  ansible.builtin.dnf:
+    name: "nginx"
+    state: present
+
+- name: Create Nginx sites-available directory
+  ansible.builtin.file:
+    path:  /etc/nginx/sites-available/default
+    state: directory
+
+- name: Copy the Nginx configuration file to the host
+  template:
+    src: templates/nginx.conf.j2
+    dest: /etc/nginx/sites-available/default
+
+- name: Create Nginx sites-enabled directory
+  ansible.builtin.file:
+    path:  /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Create link to the new config to enable it
+  file:
+    dest: /etc/nginx/sites-enabled/default
+    src: /etc/nginx/sites-available/default
+    state: link
+
+- name: Create Nginx directory
+  ansible.builtin.file:
+    path:  "{{ nginx_custom_directory }}"
+    state: directory
+
+- name: Copy index.html to the Nginx directory
+  copy:  
+    src: files/index.html
+    dest: "{{ nginx_custom_directory }}/index.html"
+  notify: Restart the Nginx service
+
