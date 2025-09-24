@@ -1,0 +1,15 @@
+---
+# tasks file for test_role
+
+- name: Print ansible_host of the first host in group sample_node
+  debug:
+    msg: "First host in group abc = {{ hostvars[groups[sample_node][0]].ansible_host }}"
+
+- name: Run a simple shell command and check disk usage
+  ansible.builtin.shell: "df -h"
+  register: disk_usage
+
+- name: Print disk usage output
+  debug:
+    var: disk_usage.stdout
+

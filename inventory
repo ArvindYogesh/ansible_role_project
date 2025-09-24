@@ -1,3 +1,10 @@
 [vm_servers]
-vm1 ansible_host=kong-cert1.trial.limepoint.com ansible_user=kong 
-vm2 ansible_host=kong-cert2.trial.limepoint.com ansible_user=kong 
+vm1 ansible_host=kong-cert1.trial.limepoint.com ansible_user=lpkong
+vm2 ansible_host=kong-cert2.trial.limepoint.com ansible_user=lpkong 
+
+[kong1]
+vm1 ansible_host=kong-cert1.trial.limepoint.com ansible_user=lpkong
+
+[kong2]
+vm2 ansible_host=kong-cert2.trial.limepoint.com ansible_user=lpkong 
+

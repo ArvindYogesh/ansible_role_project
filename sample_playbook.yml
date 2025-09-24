@@ -1,0 +1,7 @@
+---
+
+- name: Configure nginx sever
+  hosts: vm_servers
+  become: yes
+  roles:
+    - { role: 'test_role', sample_node: kong1 }

@@ -1,9 +1,10 @@
 ---
 # tasks file for test_role
-- name: Update and upgrade dnf package
-  ansible.builtin.dnf:
-    update_cache: yes
-    state: latest
+
+#- name: Update and upgrade dnf package
+#  ansible.builtin.dnf:
+#    update_cache: yes
+#    state: latest
 
 - name: "Install Nginx to version"
   ansible.builtin.dnf:
@@ -42,3 +43,10 @@
     dest: "{{ nginx_custom_directory }}/index.html"
   notify: Restart the Nginx service
 
+- block:
+    - name: print first host from ingestion yml
+      include_tasks: ingestion.yml
+      run_once: true
+      tags: ['ingestion']
+  tags: ['ingestion', 'never']
+  delegate_to: "{{ hostvars[groups[sample_node][0]].ansible_host }}"
